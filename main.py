@@ -5,6 +5,9 @@ from fastapi import FastAPI, Header, HTTPException, status
 from pydantic import BaseModel, EmailStr
 from openai import OpenAI, RateLimitError
 
+
+from dotenv import load_dotenv
+load_dotenv()
 #
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("EnterpriseAutomationBridge")
