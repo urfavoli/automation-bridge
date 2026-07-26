@@ -1,0 +1,65 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "customer-request",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "af437ee8-984b-40b5-8ec7-299ee8308b53",
+      "name": "Webhook",
+      "webhookId": "0df3de51-0e6a-46ea-bdf7-68bd5977af76"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://f324f613bf6cd133-160-89-8-2.serveousercontent.com/api/v1/process",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "user_email",
+              "value": "client@example.com"
+            },
+            {
+              "name": "request_text",
+              "value": "I need help resetting my account password."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "a8cc247f-cc5f-4a51-8752-eece299f4685",
+      "name": "HTTP Request"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "ab24749af2f90b41174dd344ac6269d819b1ab742ddcfe974b3418499f435576"
+  }
+}
